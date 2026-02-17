@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:coreEntry>
+        <con:binding type="SOAP" isSoap12="false" xsi:type="con:SoapBindingType">
+            <con:wsdl ref="ConditionalBranch/Resources/WSDL/ConditionalBranching"/>
+            <con:binding>
+                <con:name>Conditional_bind</con:name>
+                <con:namespace>http://xmlns.oracle.com/OSB_Development/ConditionalBranch/ConditionalBranching</con:namespace>
+            </con:binding>
+        </con:binding>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router>
+        <con:pipeline type="request" name="request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dae">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dac" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:assign varName="RequestPayload" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7da8</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config">$body</con2:xqueryText>
+                        </con1:expr>
+                    </con1:assign>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dad">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dab" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:assign varName="ResponsePayload" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7d74</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config">$body</con2:xqueryText>
+                        </con1:expr>
+                    </con1:assign>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="error" name="error-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7c60">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7c5f" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con2:replace varName="body" contents-only="true" xmlns:con2="http://www.bea.com/wli/sb/stages/transform/config" xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config">
+                        <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7bfa</con3:id>
+                        <con2:expr>
+                            <con3:xqueryText xmlns:con3="http://www.bea.com/wli/sb/stages/config"><![CDATA[<cal:calculateResponse xmlns:cal="http://www.harshadh.org/calculator-service">
+ <cal:statusCode>999</cal:statusCode>
+<cal:statusMessage>{fn:data($body/*:additionResponse/*:statusMessage)}</cal:statusMessage>
+<cal:outputResult>{fn:data($body/*:additionResponse/*:outputResult)}</cal:outputResult>
+</cal:calculateResponse>]]></con3:xqueryText>
+                        </con2:expr>
+                    </con2:replace>
+                    <con1:reply isError="true" xmlns:con1="http://www.bea.com/wli/sb/stages/config">
+                        <con1:id>_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7bf7</con1:id>
+                    </con1:reply>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:pipeline-node name="Pipeline Pair Node1">
+                <con:request>request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dae</con:request>
+                <con:response>response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dad</con:response>
+            </con:pipeline-node>
+            <con:branch-node type="condition" id="_FlowId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7d73" name="BranchNode1">
+                <con:context>
+                    <con1:userNsDecl prefix="cal" namespace="http://www.harshadh.org/calculator-service" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:branch-table variable="body">
+                    <con:xpath>
+                        <con1:xpathText xmlns:con1="http://www.bea.com/wli/sb/stages/config">./cal:calculateRequest/cal:Operation</con1:xpathText>
+                    </con:xpath>
+                    <con:branch name="AdditionBranch">
+                        <con:operator>equals</con:operator>
+                        <con:value>'ADD'</con:value>
+                        <con:flow>
+                            <con:route-node name="RouteNode1" error-handler="error-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7c60">
+                                <con:context>
+                                    <con1:userNsDecl prefix="ns1" namespace="http://www.harshadh.org/calculator-service" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                                </con:context>
+                                <con:actions>
+                                    <con1:route xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config">
+                                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7d6f</con2:id>
+                                        <con1:service ref="AdditionService/Services/ProxyService/AdditionProxyServiceV1" xsi:type="ref:ProxyRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                        <con1:operation>addition</con1:operation>
+                                        <con1:outboundTransform>
+                                            <con2:replace varName="body" contents-only="true" xmlns:con2="http://www.bea.com/wli/sb/stages/transform/config">
+                                                <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7cf8</con3:id>
+                                                <con2:expr>
+                                                    <con3:xqueryText xmlns:con3="http://www.bea.com/wli/sb/stages/config"><![CDATA[<add:additionRequest 	xmlns:add="http://www.harshadh.org/addition">
+<add:inputNumber1>{fn:data($body/ns1:calculateRequest/ns1:inputNumber1)}</add:inputNumber1>
+<add:inputNumber2>{fn:data($body/ns1:calculateRequest/ns1:inputNumber2)}</add:inputNumber2>
+</add:additionRequest>]]></con3:xqueryText>
+                                                </con2:expr>
+                                            </con2:replace>
+                                        </con1:outboundTransform>
+                                        <con1:responseTransform>
+                                            <con2:replace varName="body" contents-only="true" xmlns:con2="http://www.bea.com/wli/sb/stages/transform/config">
+                                                <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7cf4</con3:id>
+                                                <con2:expr>
+                                                    <con3:xqueryText xmlns:con3="http://www.bea.com/wli/sb/stages/config"><![CDATA[<ns1:calculateResponse>
+ <ns1:statusCode>200</ns1:statusCode>
+<ns1:statusMessage>Transaction Processes Successfully</ns1:statusMessage>
+<ns1:outputResult>{fn:data($body/*:additionResponse/*:outputResult)}</ns1:outputResult>
+</ns1:calculateResponse>]]></con3:xqueryText>
+                                                </con2:expr>
+                                            </con2:replace>
+                                        </con1:responseTransform>
+                                    </con1:route>
+                                </con:actions>
+                            </con:route-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:branch name="SubractionBranch">
+                        <con:operator>equals</con:operator>
+                        <con:value>'SUB'</con:value>
+                        <con:flow>
+                            <con:route-node name="RouteNode2">
+                                <con:context/>
+                                <con:actions>
+                                    <con1:route xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config">
+                                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7d6b</con2:id>
+                                        <con1:service ref="CalculatorOperationalBranching/Services/ProxyService/OperationBranchingPipelineProxyService" xsi:type="ref:ProxyRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                        <con1:operation>subraction</con1:operation>
+                                        <con1:outboundTransform/>
+                                        <con1:responseTransform/>
+                                    </con1:route>
+                                </con:actions>
+                            </con:route-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:branch name="MultiplicationBranch">
+                        <con:operator>equals</con:operator>
+                        <con:value>'MULTI'</con:value>
+                        <con:flow>
+                            <con:route-node name="RouteNode3">
+                                <con:context/>
+                                <con:actions>
+                                    <con1:route xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config">
+                                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7d36</con2:id>
+                                        <con1:service ref="CalculatorOperationalBranching/Services/ProxyService/OperationBranchingPipelineProxyService" xsi:type="ref:ProxyRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                        <con1:operation>multiplication</con1:operation>
+                                        <con1:outboundTransform/>
+                                        <con1:responseTransform/>
+                                    </con1:route>
+                                </con:actions>
+                            </con:route-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:default-branch>
+                        <con:flow/>
+                    </con:default-branch>
+                </con:branch-table>
+            </con:branch-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.harshadh.org/calculator-service"
+            targetNamespace="http://www.harshadh.org/calculator-service" elementFormDefault="qualified">
+  <xsd:element name="calculateRequest">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="inputNumber1" type="xsd:integer" minOccurs="1"/>
+        <xsd:element name="inputNumber2" type="xsd:integer" minOccurs="1"/>
+        <xsd:element name="Operation" type="Operation" minOccurs="1"/> 
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="calculateResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="statusCode" type="xsd:string"/>
+        <xsd:element name="statusMessage" type="xsd:string"/>
+        <xsd:element name="outputResult" type="xsd:integer"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:simpleType name="Operation">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="ADD"/>
+      <xsd:enumeration value="SUB"/>
+      <xsd:enumeration value="MULTI"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>

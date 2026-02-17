@@ -3,14 +3,22 @@
 
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>com.oracle.servicebus</groupId>
+        <artifactId>sbar-project-common</artifactId>
+        <version>12.2.1-3-0</version>
+    </parent>
+
     <groupId>OSB_Development</groupId>
-    <artifactId>OSB_Development</artifactId>
+    <artifactId>SBProject</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <packaging>pom</packaging>
+    <packaging>sbar</packaging>
 
+    <description/>
     <modules>
-        <module>System</module>
+        <module>ConditionalBranch</module>
+        <module>AdditionService</module>
+        <module>CalculatorOperationalBranching</module>
     </modules>
-
 </project>

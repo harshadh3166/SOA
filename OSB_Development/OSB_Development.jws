@@ -27,6 +27,9 @@
       <string v="oracle.jdeveloper.model.PathsConfiguration/ResourceBundlesContentSet"/>
    </list>
    <list n="listOfChildren">
+      <hash><url n="URL" path="AdditionService/AdditionService.jpr"/></hash>
+      <hash><url n="URL" path="CalculatorOperationalBranching/CalculatorOperationalBranching.jpr"/></hash>
+      <hash><url n="URL" path="ConditionalBranch/ConditionalBranch.jpr"/></hash>
       <hash><url n="URL" path="SOAPProject/SOAPProject.jpr"/></hash>
    </list>
    <hash n="oracle.jdeveloper.deploy.dt.DeploymentProfiles">
@@ -46,6 +49,6 @@
       </hash>
    </hash>
    <hash n="oracle.sb.tooling.ide.core.internal.application.SbApplication">
-      <value n="configContextSessionName" v="OSB-IDE_build_1771332791467"/>
+      <value n="configContextSessionName" v="OSB-IDE_build_1771348938988"/>
    </hash>
 </jws:workspace>

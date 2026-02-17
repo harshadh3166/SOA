@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:coreEntry>
+        <con:binding type="SOAP" isSoap12="false" xsi:type="con:SoapBindingType">
+            <con:wsdl ref="CalculatorOperationalBranching/Resources/WSDL/OperationBranchingPipeline"/>
+            <con:binding>
+                <con:name>execute_bind</con:name>
+                <con:namespace>http://xmlns.oracle.com/OSB_Development/CalculatorOperationalBranching/OperationBranchingPipeline</con:namespace>
+            </con:binding>
+        </con:binding>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router>
+        <con:pipeline type="request" name="request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3e">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3c" name="ValidateSubraction" errorHandler="error-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7ec1">
+                <con:context>
+                    <con1:userNsDecl prefix="cal" namespace="http://www.harshadh.org/calculator-operational-branch" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:validate xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f27</con2:id>
+                        <con1:schema ref="CalculatorOperationalBranching/Resources/Schemas/OperationalBranch"/>
+                        <con1:schemaElement xmlns:cal="http://www.harshadh.org/calculator-operational-branch">cal:subractionRequest</con1:schemaElement>
+                        <con1:varName>body</con1:varName>
+                        <con1:location>
+                            <con2:xpathText xmlns:con2="http://www.bea.com/wli/sb/stages/config">./cal:subractionRequest</con2:xpathText>
+                        </con1:location>
+                        <con1:resultVarName/>
+                    </con1:validate>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3d">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3b" name="SubractionResponseStage">
+                <con:context>
+                    <con1:userNsDecl prefix="ctx1" namespace="http://www.bea.com/wli/sb/stages/transform/config" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                    <con1:userNsDecl prefix="cal" namespace="http://www.harshadh.org/calculator-operational-branch" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:replace varName="body" contents-only="true" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7db2</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config"><![CDATA[<cal:subractionResponse>
+<cal:statusCode>200</cal:statusCode>
+<cal:statusMessage>Transaction Processed Successfully</cal:statusMessage>
+<cal:outputResult>{fn:data($body/cal:subractionRequest/cal:inputNumber1)- fn:data($body/cal:subractionRequest/cal:inputNumber2)}</cal:outputResult>
+</cal:subractionResponse>]]></con2:xqueryText>
+                        </con1:expr>
+                    </con1:replace>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="request" name="request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3a">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f38" name="ValidateMultiplication" errorHandler="error-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7e8e">
+                <con:context>
+                    <con1:userNsDecl prefix="cal" namespace="http://www.harshadh.org/calculator-operational-branch" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:validate xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7ef3</con2:id>
+                        <con1:schema ref="CalculatorOperationalBranching/Resources/Schemas/OperationalBranch"/>
+                        <con1:schemaElement xmlns:cal="http://www.harshadh.org/calculator-operational-branch">cal:multiplicationRequest</con1:schemaElement>
+                        <con1:varName>body</con1:varName>
+                        <con1:location>
+                            <con2:xpathText xmlns:con2="http://www.bea.com/wli/sb/stages/config">./cal:multiplicationRequest</con2:xpathText>
+                        </con1:location>
+                        <con1:resultVarName/>
+                    </con1:validate>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f39">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f37" name="MultiplicationResponsestage">
+                <con:context>
+                    <con1:userNsDecl prefix="cal" namespace="http://www.harshadh.org/calculator-operational-branch" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:replace varName="body" contents-only="true" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7daf</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config"><![CDATA[<cal:subractionResponse xmlns:cal='http://www.harshadh.org/calculator-operational-branch'>
+<cal:statusCode>200</cal:statusCode>
+<cal:statusMessage>Transaction Processed Successfully</cal:statusMessage>
+<cal:outputResult>{fn:data($body/cal:multiplicationRequest/cal:inputNumber1)* fn:data($body/cal:multiplicationRequest/cal:inputNumber2)}</cal:outputResult>
+</cal:subractionResponse>]]></con2:xqueryText>
+                        </con1:expr>
+                    </con1:replace>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="request" name="request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f36">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f34" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:assign varName="RequestBody" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f30</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config">$body</con2:xqueryText>
+                        </con1:expr>
+                    </con1:assign>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f35">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f33" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con1:assign varName="ResponseBody" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f2a</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config">$body</con2:xqueryText>
+                        </con1:expr>
+                    </con1:assign>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="error" name="error-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7ec1">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7ec0" name="Stage1">
+                <con:context>
+                    <con1:userNsDecl prefix="ctx1" namespace="http://www.bea.com/wli/sb/stages/transform/config" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:replace varName="body" contents-only="true" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7e89</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config"><![CDATA[<ns1:subractionResponse 	xmlns:ns1="http://www.harshadh.org/calculator-operational-branch">
+<ns1:statusCode>{fn:data($fault/ctx:errorCode)}</ns1:statusCode>
+<ns1:statusMessage>{fn:data($fault/ctx:details/ctx1:ValidationFailureDetail/ctx1:message)}</ns1:statusMessage>
+<ns1:outputResult/>
+</ns1:subractionResponse>]]></con2:xqueryText>
+                        </con1:expr>
+                    </con1:replace>
+                    <con1:reply isError="true" xmlns:con1="http://www.bea.com/wli/sb/stages/config">
+                        <con1:id>_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7e85</con1:id>
+                    </con1:reply>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="error" name="error-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7e8e">
+            <con:stage id="_StageId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7deb" name="Stage1">
+                <con:context>
+                    <con1:userNsDecl prefix="ctx1" namespace="http://www.bea.com/wli/sb/stages/transform/config" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:replace varName="body" contents-only="true" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7dea</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config"><![CDATA[<ns1:multiplicationResponse 	xmlns:ns1="http://www.harshadh.org/calculator-operational-branch">
+<ns1:statusCode>{fn:data($fault/ctx:errorCode)}</ns1:statusCode>
+<ns1:statusMessage>{fn:data($fault/ctx:details/ctx1:ValidationFailureDetail/ctx1:message)}</ns1:statusMessage>
+<ns1:outputResult/>
+</ns1:multiplicationResponse>]]></con2:xqueryText>
+                        </con1:expr>
+                    </con1:replace>
+                    <con1:reply isError="true" xmlns:con1="http://www.bea.com/wli/sb/stages/config">
+                        <con1:id>_ActionId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7de9</con1:id>
+                    </con1:reply>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:pipeline-node name="Pipeline Pair Node3">
+                <con:request>request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f36</con:request>
+                <con:response>response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f35</con:response>
+            </con:pipeline-node>
+            <con:branch-node type="operation" id="_FlowId-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3f" name="BranchNode1">
+                <con:context/>
+                <con:branch-table>
+                    <con:branch name="subraction">
+                        <con:operator>equals</con:operator>
+                        <con:value/>
+                        <con:flow>
+                            <con:pipeline-node name="Pipeline Pair Node1">
+                                <con:request>request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3e</con:request>
+                                <con:response>response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3d</con:response>
+                            </con:pipeline-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:branch name="multiplication">
+                        <con:operator>equals</con:operator>
+                        <con:value/>
+                        <con:flow>
+                            <con:pipeline-node name="Pipeline Pair Node2">
+                                <con:request>request-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f3a</con:request>
+                                <con:response>response-N3f57fec8.N300cc5dd.0.19c6c0ee691.N7f39</con:response>
+                            </con:pipeline-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:default-branch>
+                        <con:flow/>
+                    </con:default-branch>
+                </con:branch-table>
+            </con:branch-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns:composite xmlns:ns="http://xmlns.oracle.com/sca/1.0">
+    <ns:reference>
+        <ns:interface src="ProxyService:CalculatorOperationalBranching/Services/ProxyService/OperationBranchingPipelineProxyService"/>
+    </ns:reference>
+    <ns:reference>
+        <ns:interface src="ProxyService:AdditionService/Services/ProxyService/AdditionProxyServiceV1"/>
+    </ns:reference>
+</ns:composite>
