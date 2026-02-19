@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Faults>
+   <Fault>
+      <severity>warning</severity>
+      <loc>/ns:composite/ns:wire/ns:target.uri[.='BPELProcess1/bpelprocess1_client']</loc>
+      <line>40</line>
+      <col>17</col>
+      <file>C:\JDeveloper\mywork\SOA_Developement\SOARestProject\SOA\composite.xml</file>
+      <name>C:\JDeveloper\mywork\SOA_Developement\SOARestProject\SOA\composite.xml</name>
+      <fix/>
+      <msg>Schema validation failed with exception "null"</msg>
+   </Fault>
+</Faults>
